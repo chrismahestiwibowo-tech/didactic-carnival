@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kolaborasi Penulis Buku</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface-hover: #222632;
+      --text: #e8e6e1;
+      --text-muted: #9b978f;
+      --accent: #d4a24e;
+      --accent-glow: rgba(212, 162, 78, 0.15);
+      --border: rgba(255,255,255,0.06);
+      --radius: 16px;
+      color-scheme: dark;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f5f2ed;
+        --surface: #ffffff;
+        --surface-hover: #faf8f5;
+        --text: #1a1715;
+        --text-muted: #6b6560;
+        --accent: #b8872e;
+        --accent-glow: rgba(184, 135, 46, 0.1);
+        --border: rgba(0,0,0,0.08);
+        color-scheme: light;
+      }
+    }
+    :root[data-theme="light"] {
+      --bg: #f5f2ed;
+      --surface: #ffffff;
+      --surface-hover: #faf8f5;
+      --text: #1a1715;
+      --text-muted: #6b6560;
+      --accent: #b8872e;
+      --accent-glow: rgba(184, 135, 46, 0.1);
+      --border: rgba(0,0,0,0.08);
+      color-scheme: light;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .icon-row {
+      font-size: 2.4rem;
+      letter-spacing: 8px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      text-wrap: balance;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .desc {
+      color: var(--text-muted);
+      font-size: 0.925rem;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 16px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      padding-top: 3px;
+    }
+
+    .step-text strong {
+      color: var(--accent);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 32px;
+      background: var(--accent);
+      color: #0f1117;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(212, 162, 78, 0.25);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .cta-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .footer {
+      margin-top: 32px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon-row">✍️ 📚 🤝</div>
+
+    <h1>Kolaborasi Penulis Buku</h1>
+    <p class="tagline">Ahad Waktunya Kolaborasi!</p>
+    <p class="desc">
+      Cari co-writer, editor, atau tim komplit untuk tema buku kamu.
+      Isi form di bawah untuk memperkenalkan diri dan langsung terhubung
+      dengan penulis lain di grup WhatsApp.
+    </p>
+
+    <div class="card">
+      <h2>Cara Bergabung</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Klik tombol <strong>"Isi Form Sekarang"</strong> di bawah</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Isi data diri dan tema bab yang ingin ditulis</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text"><strong>Salin pesan</strong> yang sudah diformat otomatis</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text"><strong>Kirim ke grup WhatsApp</strong> dan temukan tim-mu!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card disclaimer">
+      <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.7;">
+        <strong style="color:var(--accent);">🔒 Catatan Privasi</strong><br>
+        Form ini hanya mengumpulkan informasi profesional terkait kolaborasi penulisan buku
+        (nama, kota, tema bab, dan pengalaman menulis). <strong style="color:var(--text);">Tidak ada data pribadi sensitif</strong>
+        yang diminta. Data digunakan semata-mata untuk mempertemukan penulis dengan tim yang sesuai.
+      </p>
+    </div>
+
+    <a class="cta-btn" href="https://script.google.com/macros/s/AKfycbwWP9J4EQaGbx3txfWXUASekkm3ygFY73PhNB7YIrAAK1XUA7yyKlZjUALhlAa05ZXS1Q/exec" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7H12z"/></svg>
+      Isi Form Sekarang
+    </a>
+
+    <p class="footer">
+      Bagian dari komunitas
+      <a href="https://chat.whatsapp.com/CRhfUn2bWkxGNbw3812dpn" target="_blank" rel="noopener">Kolaborasi Penulis Buku</a>
+    </p>
+  </div>
+</body>
+</html>
